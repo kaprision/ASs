@@ -1,0 +1,314 @@
+@import 'vars';
+@import 'mixsins';
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    .lato-light {
+  font-family: "Lato", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.lato-regular {
+  font-family: "Lato", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.lato-bold {
+  font-family: "Lato", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+}
+
+a {
+    text-decoration: none;
+}
+
+.product-box {
+    @include centerflex();
+    gap: $gapGrid;
+}
+
+.center {
+    padding-left: calc(50% - $Widthsite / 2);
+    padding-right: calc(50% - $Widthsite / 2);
+}
+
+.filter-sort{
+    height: 132px ;
+    padding-top: 39px;
+    box-sizing: border-box;
+position: relative;
+display: flex;
+gap: $gapGrid;
+}
+
+.filter {
+padding-top: 13px;
+box-sizing: border-box;
+width: 360px;
+position: relative;
+
+z-index: 10;
+
+&__content {
+  background-color: #FFFFFF;
+  padding-top: 0;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  padding-left: 16px;
+}
+
+    &__summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-left: 16px;
+
+}
+
+&[open] {
+    background: #FFFFFF;
+    box-shadow: 6px 4px 35px;
+}
+
+&[open] .filter__heading {
+color: $Colorselektsite;
+}
+
+&[open] path {
+    fill: $Colorselektsite;
+}
+
+&__heading {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 17px;
+    color: $ColorText;
+}
+
+&__item {
+    margin-top: 16px;
+}
+
+&__link-box {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+   padding: 24px 16px;
+}
+
+&__link {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: #6F6E6E;
+    &:hover {
+        color: $Colorselektsite;
+    }
+}
+
+&__head {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: #6F6E6E;
+    padding: 8px 11px 11px 11px;
+    border-bottom: 1px solid #EBEBEB;
+    border-left: 5px solid $Colorselektsite;
+}
+
+&__item[open] .filter__head {
+color: $Colorselektsite;
+}
+}
+
+
+.sort {
+ padding-top: 12px;
+ display: flex;
+ gap: 18px;
+
+ &__details {
+    position: relative;
+ }
+
+&__summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+ &__heading {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 17px;
+    color: #6F6E6E;
+ }
+
+ &__check {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #6F6E6E;
+ }
+
+ &__check {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+ }
+
+&__box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #FFFFFF;
+    box-shadow: 6px 4px 35px rgba(0, 0, 0, 0.21);
+    padding: 7px 30px 11px 9px;
+    position: absolute;
+    left: -9px;
+    top: 22px;
+}
+
+}
+
+
+
+
+.header {
+background-color: $backblock;
+padding-top: 20px;
+padding-bottom: 20px;
+display: flex;
+align-items: center;
+flex-wrap: wrap;
+justify-content: space-between;
+position: relative;
+
+&_left {
+display: flex;
+align-items: center;
+gap: 30px;
+}
+}
+
+.box-content {
+    overflow: hidden;
+}
+
+
+#burger {
+    position: absolute;
+    left: -99999999px;
+    visibility: hidden;
+    &:checked ~ .nav {
+            right: -$widthBurgerMenu;
+    }
+}
+
+
+.nav {
+    background-color: #FFFFFF;
+    box-shadow: 6px 4px 35px rgba(0, 0, 0, 0.21);
+    width: 232px;
+    padding: 32px;
+    box-sizing: border-box;
+    position: absolute;
+    top: 80px;
+    right: 0;
+    transition: right 0.3s;
+
+}
+
+
+.top-head {
+    background: rgb(201, 238, 253);
+    padding-top: 60px;
+    padding-bottom: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__heading {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 29px;
+    color: $Colorselektsite;
+}
+
+}
+
+
+.breadcrumbs__link {
+    font-style: normal;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 17px;
+    color: #7b868f;
+}
+
+.breadcrumbs__link_site {
+    font-weight: 700;
+    color: $Colorselektsite
+}
+
+
+.product{
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+
+    &__img {
+width: 100%;
+
+    }
+
+    &__content {
+background-color: #F8F8F8;
+padding: 24px 16px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+ }
+
+ &__link {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 16px;
+    color: $ColorText;
+ }   
+
+ &__price {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    color: $Colorselektsite
+
+ }
+
+ &__text {
+    font-style: normal;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 17px;
+    color: #5D5D5D;
+ }
+   
+}
+
+    
